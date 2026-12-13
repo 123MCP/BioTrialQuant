@@ -122,7 +122,25 @@ Run all commands using the project's virtual environment:
 
 ---
 
-## 5. Limitations & Next Steps
+## 5. Using the Interactive App
+
+BioTrialQuant includes a local Streamlit + Plotly dashboard (`app/streamlit_app.py`) for exploring trial data, model performance, and megafund risk without writing code.
+
+### Launching the App
+From the repository root, run:
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+```
+Streamlit will print a local URL (typically `http://localhost:8501`) and open it in your browser. Make sure you have run `reproduce --offline` at least once so `data/sample/` and `outputs/tables/` are populated.
+
+### What You Can Do Inside
+- **Explore Trial Transition Rates:** Filter Oncology and Cardiology trials by phase and sponsor type (`INDUSTRY`, `NIH`, `OTHER`), and view empirical advancement rates with 95% Wilson confidence intervals.
+- **Inspect Model Calibration:** Compare Raw, Platt Scaling, and Isotonic Regression models on the held-out Test set with interactive ROC, Precision-Recall, and reliability curves.
+- **Simulate a Megafund:** Adjust portfolio size (`n_assets`), within-cluster correlation ($\rho$), and copula regime (**Independent**, **Gaussian**, or **Student-$t$**) to see how tail dependence changes Expected NPV, Equity MOIC/IRR, 99% VaR/CVaR, and Senior/Mezzanine default probabilities.
+
+---
+
+## 6. Limitations & Next Steps
 
 1. **Small Test Set & Base-Rate Shift:** The Test split (`2019-09-15` to `2025-10-30`, `n = 50`) has only `7` positive advancements (`14.00%` vs. `32.65%` in Validation). That creates wide confidence intervals (`0.666`–`0.952` ROC-AUC) and causes Isotonic calibration (fit on `49` Validation points) to trail raw `logreg_nlp` on Test Brier (`0.169` vs. `0.109`). Ingesting more trials (`--limit 3000`) reduces this variance.
 2. **Registry Reporting Gaps:** ClinicalTrials.gov under-reports quiet early terminations by private sponsors and lacks direct links from Phase III completion to FDA approval, so Phase III→Approval uses literature priors.
