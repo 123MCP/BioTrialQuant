@@ -70,10 +70,8 @@ module = [
     "scipy.*",
     "sklearn.*",
     "seaborn.*",
-    "plotly.*",
     "yfinance.*",
     "duckdb.*",
-    "streamlit.*",
     "sentence_transformers.*",
 ]
 ignore_missing_imports = true
@@ -81,3 +79,4 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
